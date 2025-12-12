@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2 class="fw-bold mb-4">Вход в систему</h2>
+
+<form method="post" class="card p-4 shadow" style="max-width:400px">
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <label class="form-label">Логин:</label>
+    <input name="username" class="form-control mb-3" required>
+
+    <label class="form-label">Пароль:</label>
+    <input type="password" name="password" class="form-control mb-3" required>
+
+    <button class="btn btn-primary w-100">Войти</button>
+</form>
+
+{% endblock %}

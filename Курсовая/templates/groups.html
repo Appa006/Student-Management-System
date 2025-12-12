@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2 class="fw-bold mb-4">Группы</h2>
+
+<a href="/groups/add" class="btn btn-success mb-3">＋ Добавить группу</a>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Название группы</th>
+            <th>Курс</th>
+            <th>Язык</th>
+            <th>Специальность</th>
+            <th>Удалить</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for g in groups %}
+        <tr>
+            <td>{{ g.GroupID }}</td>
+            <td>{{ g.GroupName }}</td>
+            <td>{{ g.CourseYear }}</td>
+            <td>{{ g.Language }}</td>
+            <td>{{ g.Specialty }}</td>
+
+            <td>
+                <form method="post" action="/groups/delete/{{ g.GroupID }}">
+                    <button class="btn btn-danger btn-sm">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

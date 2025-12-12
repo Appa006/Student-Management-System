@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2 class="fw-bold mb-4">Средний балл по группам</h2>
+
+<table class="table table-hover table-bordered shadow-sm">
+    <thead class="table-dark">
+    <tr>
+        <th>Группа</th>
+        <th>Средний балл</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    {% for g in stats %}
+    <tr>
+        <td>{{ g.GroupName }}</td>
+        <td>{{ g.AvgGrade }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

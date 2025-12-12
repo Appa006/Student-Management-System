@@ -1,0 +1,68 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2 class="fw-bold mb-4">Результаты поиска: "{{ query }}"</h2>
+
+{% if students %}
+<h3>Студенты</h3>
+<table class="table table-bordered">
+    <tr><th>ID</th><th>ФИО</th><th>Нация</th><th>Группа</th></tr>
+    {% for s in students %}
+    <tr>
+        <td>{{ s.StudentID }}</td>
+        <td>{{ s.FullName }}</td>
+        <td>{{ s.Nationality }}</td>
+        <td>{{ s.GroupName }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+{% if groups %}
+<h3>Группы</h3>
+<table class="table table-bordered">
+    <tr><th>ID</th><th>Название</th><th>Курс</th><th>Язык</th></tr>
+    {% for g in groups %}
+    <tr>
+        <td>{{ g.GroupID }}</td>
+        <td>{{ g.GroupName }}</td>
+        <td>{{ g.CourseYear }}</td>
+        <td>{{ g.Language }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+{% if subjects %}
+<h3>Предметы</h3>
+<table class="table table-bordered">
+    <tr><th>ID</th><th>Название</th><th>Курс</th></tr>
+    {% for s in subjects %}
+    <tr>
+        <td>{{ s.SubjectID }}</td>
+        <td>{{ s.SubjectName }}</td>
+        <td>{{ s.CourseYear }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+{% if teachers %}
+<h3>Преподаватели</h3>
+<table class="table table-bordered">
+    <tr><th>ID</th><th>ФИО</th><th>Должность</th></tr>
+    {% for t in teachers %}
+    <tr>
+        <td>{{ t.TeacherID }}</td>
+        <td>{{ t.FullName }}</td>
+        <td>{{ t.Position }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+{% if not students and not groups and not subjects and not teachers %}
+    <div class="alert alert-warning mt-4">Ничего не найдено.</div>
+{% endif %}
+
+{% endblock %}

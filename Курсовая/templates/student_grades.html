@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2 class="fw-bold mb-3">{{ student.FullName }}</h2>
+<h4 class="text-muted mb-4">{{ student.GroupName }}</h4>
+
+<table class="table table-striped table-bordered shadow-sm">
+    <thead class="table-dark">
+    <tr>
+        <th>Предмет</th>
+        <th>Оценка</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    {% for g in grades %}
+    <tr>
+        <td>{{ g.SubjectName }}</td>
+        <td>{{ g.Grade }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

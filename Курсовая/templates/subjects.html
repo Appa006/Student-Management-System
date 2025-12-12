@@ -1,0 +1,39 @@
+
+{% extends "layout.html" %}
+{% block content %}
+
+<h2 class="fw-bold mb-4">Предметы</h2>
+
+<!-- Кнопка добавления -->
+<a href="/subjects/add" class="btn btn-success mb-3">＋ Добавить предмет</a>
+
+<table class="table table-hover table-bordered shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Название предмета</th>
+            <th>Курс</th>
+            <th style="width: 120px;">Действие</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for s in subjects %}
+        <tr>
+            <td>{{ s.SubjectID }}</td>
+            <td>{{ s.SubjectName }}</td>
+            <td>{{ s.CourseYear }}</td>
+
+            <!-- Кнопка удаления -->
+            <td>
+                <form method="post" action="/subjects/delete/{{ s.SubjectID }}"
+                      onsubmit="return confirm('Удалить предмет {{ s.SubjectName }}?');">
+                    <button class="btn btn-danger btn-sm w-100">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

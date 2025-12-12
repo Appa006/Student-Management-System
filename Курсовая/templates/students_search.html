@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2 class="fw-bold mb-4">Поиск студентов</h2>
+
+<form method="get" action="/students/search" class="mb-4">
+    <input class="form-control form-control-lg" name="q" value="{{ query }}" placeholder="Введите имя или группу">
+</form>
+
+<table class="table table-hover table-bordered shadow-sm">
+    <thead class="table-dark">
+    <tr>
+        <th>ID</th>
+        <th>ФИО</th>
+        <th>Дата рождения</th>
+        <th>Национальность</th>
+        <th>Группа</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    {% for s in students %}
+    <tr>
+        <td>{{ s.StudentID }}</td>
+        <td>{{ s.FullName }}</td>
+        <td>{{ s.BirthDate }}</td>
+        <td>{{ s.Nationality }}</td>
+        <td>{{ s.GroupName }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

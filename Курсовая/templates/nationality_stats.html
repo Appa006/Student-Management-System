@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2 class="fw-bold mb-4">Статистика национальностей</h2>
+
+<canvas id="pieChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('pieChart');
+
+    new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: {{ labels | safe }},
+            datasets: [{
+                data: {{ values | safe }},
+                backgroundColor: [
+                    '#7209b7', '#f72585', '#4361ee', '#4cc9f0', '#b5179e',
+                    '#3a0ca3', '#4895ef', '#560bad', '#7209b7', '#480ca8'
+                ]
+            }]
+        }
+    });
+</script>
+
+{% endblock %}

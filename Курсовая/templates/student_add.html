@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2 class="fw-bold mb-4">Добавить нового студента</h2>
+
+<form method="post" class="card p-4 shadow">
+
+    <label class="form-label">ФИО:</label>
+    <input name="fullname" class="form-control mb-3" required>
+
+    <label class="form-label">Дата рождения:</label>
+    <input type="date" name="birthdate" class="form-control mb-3" required>
+
+    <label class="form-label">Национальность:</label>
+    <input name="nationality" class="form-control mb-3" required>
+
+    <label class="form-label">Группа:</label>
+    <select name="group_id" class="form-select mb-3" required>
+        {% for g in groups %}
+        <option value="{{ g.GroupID }}">{{ g.GroupName }}</option>
+        {% endfor %}
+    </select>
+
+    <label class="form-label">Год поступления:</label>
+    <input type="number" name="enrollment_year" class="form-control mb-3" required>
+
+    <button class="btn btn-primary btn-lg mt-3">Добавить</button>
+</form>
+
+{% endblock %}

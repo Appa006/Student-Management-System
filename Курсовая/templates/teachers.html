@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2 class="fw-bold mb-4">Преподаватели</h2>
+
+<!-- Кнопка добавления -->
+<a href="/teachers/add" class="btn btn-success mb-3">＋ Добавить преподавателя</a>
+
+<table class="table table-hover table-bordered shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>ФИО</th>
+            <th>Должность</th>
+            <th style="width: 120px;">Действие</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for t in teachers %}
+        <tr>
+            <td>{{ t.TeacherID }}</td>
+            <td>{{ t.FullName }}</td>
+            <td>{{ t.Position }}</td>
+
+            <!-- Кнопка удаления -->
+            <td>
+                <form method="post" action="/teachers/delete/{{ t.TeacherID }}"
+                    onsubmit="return confirm('Удалить преподавателя {{ t.FullName }}?');">
+                    <button class="btn btn-danger btn-sm w-100">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.menu-card {
+    text-decoration: none;
+}
+
+.menu-card .card {
+    transition: 0.3s;
+    background: linear-gradient(135deg, #7209b7, #4361ee);
+    color: white;
+}
+
+.menu-card .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+/* Тёмная тема — активируется, когда на body есть класс dark-mode */
+body.dark-mode {
+    background-color: #1e1e1e;
+    color: #ffffff;
+}
+
+/* Таблицы */
+body.dark-mode table {
+    background-color: #2a2a2a;
+    color: #fff;
+}
+
+body.dark-mode .table-dark th {
+    background-color: #000 !important;
+}
+
+/* Навбар */
+body.dark-mode .navbar {
+    background-color: #111 !important;
+}
+
+/* Карточки */
+body.dark-mode .card {
+    background-color: #2b2b2b;
+    color: #fff;
+    border-color: #444;
+}
+
+/* Инпуты и формы */
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background-color: #333;
+    border-color: #555;
+    color: white;
+}

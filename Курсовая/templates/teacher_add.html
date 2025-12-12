@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2 class="fw-bold mb-4">Добавить преподавателя</h2>
+
+<form method="post" class="card p-4 shadow">
+
+    <label class="form-label">ФИО:</label>
+    <input name="fullname" class="form-control mb-3" required>
+
+    <label class="form-label">Должность:</label>
+    <input name="position" class="form-control mb-3" required>
+
+    <button class="btn btn-primary btn-lg">Добавить</button>
+</form>
+
+{% endblock %}
